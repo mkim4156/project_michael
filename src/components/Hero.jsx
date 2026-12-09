@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from 'motion/react';
+import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Hero(){
@@ -66,15 +67,15 @@ export default function Hero(){
             </div>
             
             <motion.a
-                href="#works"
+                href="#projects"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.2, duration: 0.6 }}
                 className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-zinc-500 transition-colors hover:text-white"
-                aria-label="Scroll to works"
+                aria-label="Scroll to projects"
             >
 
-                v
+                <ChevronDown size={28} className='animate-float'/>
             </motion.a>
 
             
