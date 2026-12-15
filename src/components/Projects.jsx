@@ -1,7 +1,7 @@
 "use client"
 
 import Image from 'next/image';
-import { motion } from "framer-motion";
+import { motion } from 'motion/react';
 import { ExternalLink } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 import { projects } from "../../lib/projects";
