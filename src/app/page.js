@@ -2,6 +2,7 @@ import NavBar from '@/components/NavBar';
 import Hero from '@/components/Hero';
 import Projects from '@/components/Projects';
 import About from '@/components/About';
+import Contact from '@/components/Contact';
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <Hero></Hero>
       <Projects></Projects>
       <About></About>
+      <Contact></Contact>
     </main>
   );
 }
