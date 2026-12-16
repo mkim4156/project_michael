@@ -1,9 +1,47 @@
 "use client"
 
+import { useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import emailjs from '@emailjs/browser';
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
 
+const FORM_STATUS = {
+    IDLE: "idle",
+    SENDING: "sending",
+    SUCCESS: "success",
+    ERRPR: "error"
+}
+
 export default function Contact(){
+    const formRef = useRef(null);
+    const [status, setStatus] = useState(FORM_STATUS.IDLE);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!formRef.current) return;
+
+        const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+        const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+        const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+        if (!serviceId || !templateId || !publicKey){
+            setStatus(FORM_STATUS.ERROR);
+            console.log("Email has not been sent, one or more id(s) is invalid")
+            return;
+        }
+
+        setStatus(FORM_STATUS.SENDING);
+        try{
+            await emailjs.sendForm(serviceId, templateId, formRef.current, publicKey);
+            setStatus(FORM_STATUS.SUCCESS);
+            console.log("Email has sent successfully")
+            formRef.current.reset();
+        } catch {
+            console.log("Email has not been sent")
+            setStatus(FORM_STATUS.ERROR);
+        }
+    };
+
     return(
         <section id="contact" className="relative section-padding pb-32">
             <div className="mx-auto max-w-7xl">
@@ -27,6 +65,8 @@ export default function Contact(){
                 </motion.div>
 
                 <motion.form
+                    ref={formRef}
+                    onSubmit={handleSubmit}
                     initial={{ y: 30, opacity: 0}}
                     whileInView={{ y: 0, opacity: 1}}
                     viewport={{ once: true, margin: "-60px"}}
@@ -75,11 +115,40 @@ export default function Contact(){
 
                     <button
                         type='submit'
+                        disabled={status === "sending"}
                         className="flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3.5 text-sm font-semibold text-zinc-950 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                        <Send size={16} />
-                        Send Message
+                        {status === "sending" ? (
+                        "Sending..."
+                        ) : (
+                        <>
+                            <Send size={16} />
+                            Send Message
+                        </>
+                        )}
                     </button>
+
+                    {status === "success" && (
+                        <motion.p
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex items-center justify-center gap-2 text-sm text-emerald-400"
+                        >
+                        <CheckCircle size={16} />
+                        Message sent! I&apos;ll be in touch soon.
+                        </motion.p>
+                    )}
+
+                    {status === "error" && (
+                        <motion.p
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex items-center justify-center gap-2 text-sm text-red-400"
+                        >
+                        <AlertCircle size={16} />
+                        Something went wrong. Check your EmailJS config in .env.local
+                        </motion.p>
+                    )}
                 </motion.form>
 
 
