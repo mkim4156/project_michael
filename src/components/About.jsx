@@ -25,12 +25,12 @@ export default function About(){
                                 className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-2xl"
                             >
                                 <Image
-                                    src='/images/profile.svg'
-                                    alt='profile-picture'
+                                    src='/images/office2.png'
+                                    alt='/images/profile.svg'
                                     fill
                                     unoptimized
                                     className="object-cover"
-                                    sizes="280px"
+                                    sizes="380px"
                                 />
                                 <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
                             </motion.div>
@@ -45,10 +45,14 @@ export default function About(){
 
                                 <div className="mt-6 space-y-4">
                                     <p className="leading-relaxed text-zinc-400">
-                                        Hi, I'm Michael — a developer passionate about crafting clean, modern web experiences. I love turning ideas into polished products that people actually enjoy using.
+                                        I'm a passionate developer who dreams of turning ideas into reality with modern tech. What excites me most is the thought of building something that makes people's lives easier—or just makes them smile.
+                                    </p>                                    
+                                    <p className="leading-relaxed text-zinc-400">
+                                        While I don't see myself as a natural genius, I know that earned experience, accountability, and high integrity make me a far stronger candidate over time.
                                     </p>
                                     <p className="leading-relaxed text-zinc-400">
-                                        When I'm not coding, you'll find me exploring new tech, refining my craft, and working on side projects that push my skills further.
+                                        Having lived across Seoul, Auburn, San Francisco, and Irvine, I've connected with people from wildly different cultures and backgrounds. That experience gave me more than just social skills—it taught me how to listen, accommodate different perspectives, and work effortlessly with anyone.
+                                        {/* From Seoul to Auburn, San Francisco, and Irvine, living around so many different people taught me how to understand, adapt to, and genuinely connect with anyone. I take real pride in being the person who can bridge perspectives and make collaboration feel easy.*/}
                                     </p>
                                 </div>
 
@@ -61,11 +65,6 @@ export default function About(){
                                             className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-zinc-300"
                                         >
                                             React
-                                        </span>
-                                        <span
-                                            className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-zinc-300"
-                                        >
-                                            Node.js
                                         </span>
                                         <span
                                             className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-zinc-300"
