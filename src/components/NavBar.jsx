@@ -1,7 +1,6 @@
 "use client"
 
 import { motion } from "motion/react";
-import { li } from "motion/react-client";
 import { useEffect, useState } from 'react';
 
 export default function NavBar(){
@@ -33,7 +32,7 @@ export default function NavBar(){
             initial={{y: -20, opacity: 0}}
             animate={{y: 0, opacity: 1}}
             transition={{duration: 0.8,  ease:"easeOut"}}
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${ scrolled ? "glass-strong shadow-lg shadow-black/20" : "bg-transparent border-tb border-transparent"}`}
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${ scrolled ? "glass-strong shadow-lg shadow-black/20" : "bg-transparent border-y border-transparent"}`}
         >
 
             <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-12">
