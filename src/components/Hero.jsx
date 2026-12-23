@@ -63,7 +63,7 @@ export default function Hero(){
                             transition={{ duration: 0.7, delay: 0.65 }}
                             className="mt-10 flex flex-wrap gap-4 justify-center lg:justify-start"
                         >
-                            <a href='#projects' className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-zinc-950 transition-transform hover:scale-105 active:scale-95">View My Work</a>
+                            <a href='#projects' className="rounded-full bg-zinc-200 text-zinc-950 px-7 py-3 text-sm font-semibold transition-transform hover:scale-105 active:scale-95">View My Work</a>
                             <a href='#contact' className="glass rounded-full px-7 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10">Get in Touch</a>
                         </motion.div>
                     </div>
